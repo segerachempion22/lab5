@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.MainController" prefWidth="1320" prefHeight="780"
+            style="-fx-font-family: 'SansSerif'; -fx-font-size: 13px;">
+  <top>
+    <VBox spacing="10" style="-fx-background-color: #edf2f7; -fx-border-color: #d3dce6;">
+      <padding><Insets top="15" right="16" bottom="13" left="16"/></padding>
+      <Label text="Прокат квадроциклов — Панель оператора" style="-fx-font-size: 21px; -fx-font-weight: bold;"/>
+      <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="payEmailField" promptText="Email для оплаты или выберите строку" prefWidth="360"/>
+        <Button fx:id="payButton" text="Провести оплату" onAction="#handlePay"
+                style="-fx-background-color: #245c93; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button fx:id="refreshButton" text="Обновить" onAction="#handleRefresh"/>
+      </HBox>
+    </VBox>
+  </top>
+  <center>
+    <TableView fx:id="subscriptionsTable">
+      <columns>
+        <TableColumn fx:id="indexCol" text="№" prefWidth="42" sortable="false"/>
+        <TableColumn fx:id="emailCol" text="Email клиента" prefWidth="155"/>
+        <TableColumn fx:id="phoneCol" text="Телефон" prefWidth="115"/>
+        <TableColumn fx:id="ownerCol" text="Владелец / компания" prefWidth="140"/>
+        <TableColumn fx:id="typeCol" text="Тип" prefWidth="110"/>
+        <TableColumn fx:id="planCol" text="Тариф" prefWidth="100"/>
+        <TableColumn fx:id="priceCol" text="К оплате, руб." prefWidth="100"/>
+        <TableColumn fx:id="optionsCol" text="Экипировка" prefWidth="150"/>
+        <TableColumn fx:id="statusCol" text="Статус" prefWidth="105"/>
+      </columns>
+    </TableView>
+  </center>
+  <right>
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="300">
+      <content>
+        <VBox spacing="7" style="-fx-background-color: #fafbfc;">
+          <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+          <Label text="Новая аренда" style="-fx-font-size: 17px; -fx-font-weight: bold;"/>
+          <Label text="Email клиента"/>
+          <TextField fx:id="emailField" promptText="user@example.com"/>
+          <Label text="Телефон"/>
+          <TextField fx:id="phoneField" promptText="+79001234567"/>
+          <Label text="Имя владельца / название компании"/>
+          <TextField fx:id="ownerField" promptText="Иван Иванов"/>
+          <Label text="Тип клиента"/>
+          <ComboBox fx:id="typeCombo" maxWidth="Infinity"/>
+          <Label text="Тариф"/>
+          <ComboBox fx:id="planCombo" maxWidth="Infinity"/>
+          <Label text="Базовая стоимость, руб."/>
+          <TextField fx:id="priceField" promptText="1000"/>
+          <Label text="Баланс клиента, руб."/>
+          <TextField fx:id="balanceField" text="10000"/>
+          <Label text="Количество квадроциклов компании"/>
+          <TextField fx:id="licensesField" text="1" disable="true"/>
+          <Label text="Экипировка на 1 час" style="-fx-font-weight: bold;"/>
+          <CheckBox fx:id="helmetCheck" text="Шлем (+100 руб.)"/>
+          <CheckBox fx:id="suitCheck" text="Защитный костюм (+200 руб.)"/>
+          <CheckBox fx:id="glovesCheck" text="Перчатки (+50 руб.)"/>
+          <Button fx:id="registerButton" text="Зарегистрировать" onAction="#handleRegister" maxWidth="Infinity"
+                  style="-fx-background-color: #287044; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </VBox>
+      </content>
+    </ScrollPane>
+  </right>
+  <bottom>
+    <HBox spacing="24" alignment="CENTER_LEFT" style="-fx-background-color: #edf2f7; -fx-border-color: #d3dce6;">
+      <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+      <Label fx:id="totalClientsLabel" text="Активных клиентов: 0" style="-fx-font-weight: bold;"/>
+      <Label fx:id="totalRevenueLabel" text="Прогнозируемая выручка: 0.00 руб." style="-fx-font-weight: bold;"/>
+    </HBox>
+  </bottom>
+</BorderPane>

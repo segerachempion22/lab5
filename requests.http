@@ -1,0 +1,71 @@
+@baseUrl = http://localhost:8080
+@userEmail = rider@example.com
+@corporateEmail = company@example.com
+
+### Создание индивидуальной аренды — 201
+POST {{baseUrl}}/api/subscriptions
+Content-Type: application/json
+
+{
+  "email": "{{userEmail}}",
+  "phone": "+79990000001",
+  "ownerName": "Анна Орлова",
+  "type": "USER",
+  "planName": "Стандарт",
+  "basePrice": 850,
+  "options": [
+    { "name": "Шлем", "hourlyPrice": 100, "hours": 2 }
+  ]
+}
+
+### Создание корпоративной аренды — 201
+POST {{baseUrl}}/api/subscriptions
+Content-Type: application/json
+
+{
+  "email": "{{corporateEmail}}",
+  "phone": "+79990000002",
+  "ownerName": "Клуб Север",
+  "type": "CORPORATE",
+  "planName": "Спорт",
+  "basePrice": 800,
+  "licensesCount": 2,
+  "balance": 5000,
+  "options": []
+}
+
+### Список записей из H2 — 200
+GET {{baseUrl}}/api/subscriptions
+
+### VIP с порогом 1 500 — только корпоративная аренда — 200
+GET {{baseUrl}}/api/subscriptions/vip?min=1500
+
+### VIP с порогом по умолчанию — обе аренды — 200
+GET {{baseUrl}}/api/subscriptions/vip
+
+### Оплата — 200, amount = 1050.00
+POST {{baseUrl}}/api/billing/pay
+Content-Type: application/json
+
+{ "email": "{{userEmail}}" }
+
+### Повторная оплата — 400
+POST {{baseUrl}}/api/billing/pay
+Content-Type: application/json
+
+{ "email": "{{userEmail}}" }
+
+### Аренда отсутствует — 404
+POST {{baseUrl}}/api/billing/pay
+Content-Type: application/json
+
+{ "email": "missing@example.com" }
+
+### Некорректный порог — 400
+GET {{baseUrl}}/api/subscriptions/vip?min=-1
+
+### Некорректное тело JSON — 400
+POST {{baseUrl}}/api/subscriptions
+Content-Type: application/json
+
+{"type":
